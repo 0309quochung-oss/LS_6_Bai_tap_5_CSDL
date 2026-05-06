@@ -1,3 +1,7 @@
-UPDATE PRODUCTS
-SET OriginalPrice = OriginalPrice * 0.9
-WHERE Category = 'Electronics';
+SELECT 
+    r.room_id,
+    r.room_name
+FROM Rooms r
+LEFT JOIN Bookings b
+    ON r.room_id = b.room_id
+WHERE b.room_id IS NULL;
